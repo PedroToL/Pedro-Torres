@@ -5529,6 +5529,16 @@ Pedro J. Torres-López
 </ul>
 </nav>
 </section>
+<section class="slide level2">
+
+<!-- Shared setup for both decks.
+
+Palette, theme, the toy DGP behind the schematics, and the three plot
+helpers. Both JMP-presentation.qmd and JMP-seminar.qmd include this file,
+so a figure or a colour is defined once and the two decks cannot drift
+apart. Slide text is not shared, since the two decks say different things.
+-->
+</section>
 <section>
 <section id="introduction" class="title-slide slide level1 center">
 <h1>Introduction</h1>
@@ -5701,7 +5711,7 @@ display:block!important;
 <p><strong>Note</strong></p>
 </div>
 <div class="callout-content">
-<p>Predictive mean matching and hot deck need some respondents to report income. Here it is missing from every row of the target.</p>
+<p>Within a survey, matching can use the other variables the survey records. Across surveys it has only the common predictors.</p>
 </div>
 </div>
 </div>
@@ -5862,7 +5872,7 @@ display:block!important;
 \]</span></p>
 <ul>
 <li>It restores the variance</li>
-<li>Drawing residuals and exponentiating performs Duan’s smearing implicitly <span class="citation" data-cites="Duan1983">(<a href="#/references" role="doc-biblioref" onclick>Duan 1983</a>)</span>, so the conditional mean in levels comes back under homoskedastic log errors</li>
+<li>Drawing residuals and exponentiating performs Duan’s smearing implicitly <span class="citation" data-cites="Duan1983">(<a href="#/references" role="doc-biblioref" onclick>Duan 1983</a>)</span>, so the conditional mean in levels comes back when <span class="math inline">\(\mathbb{E}[e^{\varepsilon} \mid \mathbf{X}]\)</span> does not vary with <span class="math inline">\(\mathbf{X}\)</span></li>
 <li>The draws have nothing to do with <span class="math inline">\(z\)</span>, so <span class="math inline">\(\operatorname{Cov}(\tilde\varepsilon, z) = 0\)</span></li>
 <li>The covariance stays where baseline imputation left it</li>
 </ul>
@@ -5947,7 +5957,7 @@ display:block!important;
 <p><strong>The answer</strong></p>
 </div>
 <div class="callout-content">
-<p>Yes for the first two, by construction. The third is a matter of degree, and the rest of the talk is about measuring it.</p>
+<p>The distribution comes back by construction. Whether the covariance comes back is a matter of degree, and the rest of the talk is about measuring that degree.</p>
 </div>
 </div>
 </div>
@@ -6102,7 +6112,8 @@ I(y), \qquad \text{poverty headcounts}
 \eta(p) := Q_y(p) - Q_{\hat y}(p).
 \]</span></p>
 <ul>
-<li>Compression puts <span class="math inline">\(Q_{\hat y}\)</span> above <span class="math inline">\(Q_y\)</span> at low <span class="math inline">\(p\)</span> and below it at high <span class="math inline">\(p\)</span></li>
+<li>Under a conventional compression the gap tends to be negative in the lower tail and positive in the upper</li>
+<li>What always holds is the running total, <span class="math inline">\(H(p) = \int_0^p \eta(s)\,ds \leq 0\)</span></li>
 <li>So <span class="math inline">\(\eta\)</span> is negative in the lower tail and positive in the upper</li>
 </ul>
 <div class="callout callout-note callout-titled callout-style-default">
@@ -6193,7 +6204,7 @@ p = F_{\hat y}(\hat y).
 <p><strong>Scale invariance</strong></p>
 </div>
 <div class="callout-content">
-<p>Exponentiation leaves ranks unchanged, so values computed in logs and then exponentiated coincide with values computed in levels. A log first stage would otherwise need Duan’s smearing before any level-scale estimand, and here no retransformation arises at any point.</p>
+<p>Quantile mapping commutes with strictly increasing transformations, so restoring log income restores income in levels and nothing needs retransforming.</p>
 </div>
 </div>
 </div>
@@ -6436,7 +6447,7 @@ display:block!important;
 <ul>
 <li>Same direction, but the adjustment supplies more than was omitted</li>
 <li>The imputed covariance crosses the truth</li>
-<li>Predictors strongly related to <span class="math inline">\(z\)</span> that add little to the prediction of income produce this</li>
+<li>Predictors strongly related to <span class="math inline">\(z\)</span> that add little to the prediction of income can produce this</li>
 <li>They raise <span class="math inline">\(\operatorname{Cov}(\hat y, z)\)</span> and shrink what is left to recover</li>
 </ul>
 <div class="callout callout-caution callout-titled callout-style-default">
@@ -6491,7 +6502,7 @@ display:block!important;
 <div class="cell">
 <div class="cell-output-display">
 <div id="htmlwidget-2cd3fd4a21fd029afbcd" style="width:580px;height:295px;" class="highchart html-widget"></div>
-<script type="application/json" data-for="htmlwidget-2cd3fd4a21fd029afbcd">{"x":{"hc_opts":{"chart":{"reflow":true,"type":"spline","backgroundColor":"transparent","width":580,"height":295},"title":{"text":null},"yAxis":{"title":{"text":"Bias relative to baseline","style":{"fontSize":"18px"}},"labels":{"style":{"fontSize":"15px"}},"plotLines":[{"value":1,"color":"#888888","dashStyle":"Dash","width":1}]},"credits":{"enabled":false},"exporting":{"enabled":false},"boost":{"enabled":false},"plotOptions":{"series":{"label":{"enabled":false},"turboThreshold":0},"treemap":{"layoutAlgorithm":"squarified"}},"xAxis":{"title":{"text":"λ","style":{"fontSize":"18px"}},"labels":{"style":{"fontSize":"15px"}},"plotBands":[{"from":0,"to":2,"color":"rgba(188, 74, 60, 0.08)","label":{"text":"Adjustment beats baseline","style":{"fontSize":"15px","color":"#555555"}}}],"plotLines":[{"value":1,"color":"#888888","dashStyle":"Dot","width":1}]},"series":[{"name":"|1 - λ|","data":[[-1,2],[-0.98,1.98],[-0.96,1.96],[-0.9399999999999999,1.94],[-0.92,1.92],[-0.9,1.9],[-0.88,1.88],[-0.86,1.86],[-0.84,1.84],[-0.8200000000000001,1.82],[-0.8,1.8],[-0.78,1.78],[-0.76,1.76],[-0.74,1.74],[-0.72,1.72],[-0.7,1.7],[-0.6799999999999999,1.68],[-0.6599999999999999,1.66],[-0.64,1.64],[-0.62,1.62],[-0.6,1.6],[-0.5800000000000001,1.58],[-0.5600000000000001,1.56],[-0.54,1.54],[-0.52,1.52],[-0.5,1.5],[-0.48,1.48],[-0.46,1.46],[-0.4399999999999999,1.44],[-0.42,1.42],[-0.4,1.4],[-0.38,1.38],[-0.36,1.36],[-0.34,1.34],[-0.32,1.32],[-0.2999999999999999,1.3],[-0.28,1.28],[-0.26,1.26],[-0.24,1.24],[-0.22,1.22],[-0.2,1.2],[-0.1799999999999999,1.18],[-0.16,1.16],[-0.14,1.14],[-0.12,1.12],[-0.09999999999999998,1.1],[-0.07999999999999996,1.08],[-0.05999999999999994,1.06],[-0.04000000000000004,1.04],[-0.02000000000000002,1.02],[0,1],[0.02000000000000002,0.98],[0.04000000000000004,0.96],[0.06000000000000005,0.9399999999999999],[0.08000000000000007,0.9199999999999999],[0.1000000000000001,0.8999999999999999],[0.1200000000000001,0.8799999999999999],[0.1400000000000001,0.8599999999999999],[0.1599999999999999,0.8400000000000001],[0.1799999999999999,0.8200000000000001],[0.2,0.8],[0.22,0.78],[0.24,0.76],[0.26,0.74],[0.28,0.72],[0.3,0.7],[0.3200000000000001,0.6799999999999999],[0.3400000000000001,0.6599999999999999],[0.3600000000000001,0.6399999999999999],[0.3800000000000001,0.6199999999999999],[0.4000000000000001,0.5999999999999999],[0.4199999999999999,0.5800000000000001],[0.4399999999999999,0.5600000000000001],[0.46,0.54],[0.48,0.52],[0.5,0.5],[0.52,0.48],[0.54,0.46],[0.5600000000000001,0.4399999999999999],[0.5800000000000001,0.4199999999999999],[0.6000000000000001,0.3999999999999999],[0.6200000000000001,0.3799999999999999],[0.6400000000000001,0.3599999999999999],[0.6600000000000001,0.3399999999999999],[0.6799999999999999,0.3200000000000001],[0.7,0.3],[0.72,0.28],[0.74,0.26],[0.76,0.24],[0.78,0.22],[0.8,0.2],[0.8200000000000001,0.1799999999999999],[0.8400000000000001,0.1599999999999999],[0.8600000000000001,0.1399999999999999],[0.8800000000000001,0.1199999999999999],[0.9000000000000001,0.09999999999999987],[0.9199999999999999,0.08000000000000007],[0.9399999999999999,0.06000000000000005],[0.96,0.04000000000000004],[0.98,0.02000000000000002],[1,0],[1.02,0.02000000000000002],[1.04,0.04000000000000004],[1.06,0.06000000000000005],[1.08,0.08000000000000007],[1.1,0.1000000000000001],[1.12,0.1200000000000001],[1.14,0.1400000000000001],[1.16,0.1600000000000001],[1.18,0.1800000000000002],[1.2,0.2000000000000002],[1.22,0.2200000000000002],[1.24,0.2400000000000002],[1.26,0.2600000000000002],[1.28,0.2800000000000002],[1.3,0.3000000000000003],[1.32,0.3199999999999998],[1.34,0.3399999999999999],[1.36,0.3599999999999999],[1.38,0.3799999999999999],[1.4,0.3999999999999999],[1.42,0.4199999999999999],[1.44,0.4399999999999999],[1.46,0.46],[1.48,0.48],[1.5,0.5],[1.52,0.52],[1.54,0.54],[1.56,0.5600000000000001],[1.58,0.5800000000000001],[1.6,0.6000000000000001],[1.62,0.6200000000000001],[1.64,0.6400000000000001],[1.66,0.6600000000000001],[1.68,0.6800000000000002],[1.7,0.7000000000000002],[1.72,0.7200000000000002],[1.74,0.7400000000000002],[1.76,0.7600000000000002],[1.78,0.7800000000000002],[1.8,0.8000000000000003],[1.82,0.8199999999999998],[1.84,0.8399999999999999],[1.86,0.8599999999999999],[1.88,0.8799999999999999],[1.9,0.8999999999999999],[1.92,0.9199999999999999],[1.94,0.9399999999999999],[1.96,0.96],[1.98,0.98],[2,1],[2.02,1.02],[2.04,1.04],[2.06,1.06],[2.08,1.08],[2.1,1.1],[2.12,1.12],[2.14,1.14],[2.16,1.16],[2.18,1.18],[2.2,1.2],[2.22,1.22],[2.24,1.24],[2.26,1.26],[2.28,1.28],[2.3,1.3],[2.32,1.32],[2.34,1.34],[2.36,1.36],[2.38,1.38],[2.4,1.4],[2.42,1.42],[2.44,1.44],[2.46,1.46],[2.48,1.48],[2.5,1.5],[2.52,1.52],[2.54,1.54],[2.56,1.56],[2.58,1.58],[2.6,1.6],[2.62,1.62],[2.64,1.64],[2.66,1.66],[2.68,1.68],[2.7,1.7],[2.72,1.72],[2.74,1.74],[2.76,1.76],[2.78,1.78],[2.8,1.8],[2.82,1.82],[2.84,1.84],[2.86,1.86],[2.88,1.88],[2.9,1.9],[2.92,1.92],[2.94,1.94],[2.96,1.96],[2.98,1.98],[3,2]],"color":"#BC4A3C","lineWidth":3,"marker":{"enabled":false}}],"tooltip":{"valueDecimals":2},"legend":{"enabled":false}},"theme":{"chart":{"backgroundColor":"transparent"},"colors":["#7cb5ec","#434348","#90ed7d","#f7a35c","#8085e9","#f15c80","#e4d354","#2b908f","#f45b5b","#91e8e1"]},"conf_opts":{"global":{"Date":null,"VMLRadialGradientURL":"http =//code.highcharts.com/list(version)/gfx/vml-radial-gradient.png","canvasToolsURL":"http =//code.highcharts.com/list(version)/modules/canvas-tools.js","getTimezoneOffset":null,"timezoneOffset":0,"useUTC":true},"lang":{"contextButtonTitle":"Chart context menu","decimalPoint":".","downloadCSV":"Download CSV","downloadJPEG":"Download JPEG image","downloadPDF":"Download PDF document","downloadPNG":"Download PNG image","downloadSVG":"Download SVG vector image","downloadXLS":"Download XLS","drillUpText":"◁ Back to {series.name}","exitFullscreen":"Exit from full screen","exportData":{"annotationHeader":"Annotations","categoryDatetimeHeader":"DateTime","categoryHeader":"Category"},"hideData":"Hide data table","invalidDate":null,"loading":"Loading...","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"noData":"No data to display","numericSymbolMagnitude":1000,"numericSymbols":["k","M","G","T","P","E"],"printChart":"Print chart","resetZoom":"Reset zoom","resetZoomTitle":"Reset zoom level 1:1","shortMonths":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"shortWeekdays":["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],"thousandsSep":" ","viewData":"View data table","viewFullscreen":"View in full screen","weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]}},"type":"chart","fonts":[],"debug":false},"evals":[],"jsHooks":[]}</script>
+<script type="application/json" data-for="htmlwidget-2cd3fd4a21fd029afbcd">{"x":{"hc_opts":{"chart":{"reflow":true,"type":"line","backgroundColor":"transparent","width":580,"height":295},"title":{"text":null},"yAxis":{"title":{"text":"Bias relative to baseline","style":{"fontSize":"18px"}},"labels":{"style":{"fontSize":"15px"}},"plotLines":[{"value":1,"color":"#888888","dashStyle":"Dash","width":1}]},"credits":{"enabled":false},"exporting":{"enabled":false},"boost":{"enabled":false},"plotOptions":{"series":{"label":{"enabled":false},"turboThreshold":0},"treemap":{"layoutAlgorithm":"squarified"}},"xAxis":{"title":{"text":"λ","style":{"fontSize":"18px"}},"labels":{"style":{"fontSize":"15px"}},"plotBands":[{"from":0,"to":2,"color":"rgba(188, 74, 60, 0.08)","label":{"text":"Adjustment beats baseline","style":{"fontSize":"15px","color":"#555555"}}}],"plotLines":[{"value":1,"color":"#888888","dashStyle":"Dot","width":1}]},"series":[{"name":"|1 - λ|","data":[[-1,2],[-0.98,1.98],[-0.96,1.96],[-0.9399999999999999,1.94],[-0.92,1.92],[-0.9,1.9],[-0.88,1.88],[-0.86,1.86],[-0.84,1.84],[-0.8200000000000001,1.82],[-0.8,1.8],[-0.78,1.78],[-0.76,1.76],[-0.74,1.74],[-0.72,1.72],[-0.7,1.7],[-0.6799999999999999,1.68],[-0.6599999999999999,1.66],[-0.64,1.64],[-0.62,1.62],[-0.6,1.6],[-0.5800000000000001,1.58],[-0.5600000000000001,1.56],[-0.54,1.54],[-0.52,1.52],[-0.5,1.5],[-0.48,1.48],[-0.46,1.46],[-0.4399999999999999,1.44],[-0.42,1.42],[-0.4,1.4],[-0.38,1.38],[-0.36,1.36],[-0.34,1.34],[-0.32,1.32],[-0.2999999999999999,1.3],[-0.28,1.28],[-0.26,1.26],[-0.24,1.24],[-0.22,1.22],[-0.2,1.2],[-0.1799999999999999,1.18],[-0.16,1.16],[-0.14,1.14],[-0.12,1.12],[-0.09999999999999998,1.1],[-0.07999999999999996,1.08],[-0.05999999999999994,1.06],[-0.04000000000000004,1.04],[-0.02000000000000002,1.02],[0,1],[0.02000000000000002,0.98],[0.04000000000000004,0.96],[0.06000000000000005,0.9399999999999999],[0.08000000000000007,0.9199999999999999],[0.1000000000000001,0.8999999999999999],[0.1200000000000001,0.8799999999999999],[0.1400000000000001,0.8599999999999999],[0.1599999999999999,0.8400000000000001],[0.1799999999999999,0.8200000000000001],[0.2,0.8],[0.22,0.78],[0.24,0.76],[0.26,0.74],[0.28,0.72],[0.3,0.7],[0.3200000000000001,0.6799999999999999],[0.3400000000000001,0.6599999999999999],[0.3600000000000001,0.6399999999999999],[0.3800000000000001,0.6199999999999999],[0.4000000000000001,0.5999999999999999],[0.4199999999999999,0.5800000000000001],[0.4399999999999999,0.5600000000000001],[0.46,0.54],[0.48,0.52],[0.5,0.5],[0.52,0.48],[0.54,0.46],[0.5600000000000001,0.4399999999999999],[0.5800000000000001,0.4199999999999999],[0.6000000000000001,0.3999999999999999],[0.6200000000000001,0.3799999999999999],[0.6400000000000001,0.3599999999999999],[0.6600000000000001,0.3399999999999999],[0.6799999999999999,0.3200000000000001],[0.7,0.3],[0.72,0.28],[0.74,0.26],[0.76,0.24],[0.78,0.22],[0.8,0.2],[0.8200000000000001,0.1799999999999999],[0.8400000000000001,0.1599999999999999],[0.8600000000000001,0.1399999999999999],[0.8800000000000001,0.1199999999999999],[0.9000000000000001,0.09999999999999987],[0.9199999999999999,0.08000000000000007],[0.9399999999999999,0.06000000000000005],[0.96,0.04000000000000004],[0.98,0.02000000000000002],[1,0],[1.02,0.02000000000000002],[1.04,0.04000000000000004],[1.06,0.06000000000000005],[1.08,0.08000000000000007],[1.1,0.1000000000000001],[1.12,0.1200000000000001],[1.14,0.1400000000000001],[1.16,0.1600000000000001],[1.18,0.1800000000000002],[1.2,0.2000000000000002],[1.22,0.2200000000000002],[1.24,0.2400000000000002],[1.26,0.2600000000000002],[1.28,0.2800000000000002],[1.3,0.3000000000000003],[1.32,0.3199999999999998],[1.34,0.3399999999999999],[1.36,0.3599999999999999],[1.38,0.3799999999999999],[1.4,0.3999999999999999],[1.42,0.4199999999999999],[1.44,0.4399999999999999],[1.46,0.46],[1.48,0.48],[1.5,0.5],[1.52,0.52],[1.54,0.54],[1.56,0.5600000000000001],[1.58,0.5800000000000001],[1.6,0.6000000000000001],[1.62,0.6200000000000001],[1.64,0.6400000000000001],[1.66,0.6600000000000001],[1.68,0.6800000000000002],[1.7,0.7000000000000002],[1.72,0.7200000000000002],[1.74,0.7400000000000002],[1.76,0.7600000000000002],[1.78,0.7800000000000002],[1.8,0.8000000000000003],[1.82,0.8199999999999998],[1.84,0.8399999999999999],[1.86,0.8599999999999999],[1.88,0.8799999999999999],[1.9,0.8999999999999999],[1.92,0.9199999999999999],[1.94,0.9399999999999999],[1.96,0.96],[1.98,0.98],[2,1],[2.02,1.02],[2.04,1.04],[2.06,1.06],[2.08,1.08],[2.1,1.1],[2.12,1.12],[2.14,1.14],[2.16,1.16],[2.18,1.18],[2.2,1.2],[2.22,1.22],[2.24,1.24],[2.26,1.26],[2.28,1.28],[2.3,1.3],[2.32,1.32],[2.34,1.34],[2.36,1.36],[2.38,1.38],[2.4,1.4],[2.42,1.42],[2.44,1.44],[2.46,1.46],[2.48,1.48],[2.5,1.5],[2.52,1.52],[2.54,1.54],[2.56,1.56],[2.58,1.58],[2.6,1.6],[2.62,1.62],[2.64,1.64],[2.66,1.66],[2.68,1.68],[2.7,1.7],[2.72,1.72],[2.74,1.74],[2.76,1.76],[2.78,1.78],[2.8,1.8],[2.82,1.82],[2.84,1.84],[2.86,1.86],[2.88,1.88],[2.9,1.9],[2.92,1.92],[2.94,1.94],[2.96,1.96],[2.98,1.98],[3,2]],"color":"#BC4A3C","lineWidth":3,"marker":{"enabled":false}}],"tooltip":{"valueDecimals":2},"legend":{"enabled":false}},"theme":{"chart":{"backgroundColor":"transparent"},"colors":["#7cb5ec","#434348","#90ed7d","#f7a35c","#8085e9","#f15c80","#e4d354","#2b908f","#f45b5b","#91e8e1"]},"conf_opts":{"global":{"Date":null,"VMLRadialGradientURL":"http =//code.highcharts.com/list(version)/gfx/vml-radial-gradient.png","canvasToolsURL":"http =//code.highcharts.com/list(version)/modules/canvas-tools.js","getTimezoneOffset":null,"timezoneOffset":0,"useUTC":true},"lang":{"contextButtonTitle":"Chart context menu","decimalPoint":".","downloadCSV":"Download CSV","downloadJPEG":"Download JPEG image","downloadPDF":"Download PDF document","downloadPNG":"Download PNG image","downloadSVG":"Download SVG vector image","downloadXLS":"Download XLS","drillUpText":"◁ Back to {series.name}","exitFullscreen":"Exit from full screen","exportData":{"annotationHeader":"Annotations","categoryDatetimeHeader":"DateTime","categoryHeader":"Category"},"hideData":"Hide data table","invalidDate":null,"loading":"Loading...","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"noData":"No data to display","numericSymbolMagnitude":1000,"numericSymbols":["k","M","G","T","P","E"],"printChart":"Print chart","resetZoom":"Reset zoom","resetZoomTitle":"Reset zoom level 1:1","shortMonths":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"shortWeekdays":["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],"thousandsSep":" ","viewData":"View data table","viewFullscreen":"View in full screen","weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]}},"type":"chart","fonts":[],"debug":false},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </div>
@@ -6530,7 +6541,7 @@ display:block!important;
 <p><strong>Note</strong></p>
 </div>
 <div class="callout-content">
-<p>Joint normality of <span class="math inline">\(\mathbf{X}\)</span> is sufficient for the third condition. The applications use mostly categorical predictors, so it holds only approximately.</p>
+<p>Joint normality of <span class="math inline">\(\mathbf{X}\)</span> is sufficient. With categorical predictors, plot mean <span class="math inline">\(z\)</span> within bins of predicted income and look.</p>
 </div>
 </div>
 </div>
@@ -6558,12 +6569,9 @@ display:block!important;
 <p><span class="math display">\[
 \lambda_j = \frac{\operatorname{Cov}(\tilde\eta, z_j)}{\operatorname{Cov}(\varepsilon, z_j)}.
 \]</span></p>
-<p>An estimand that combines several covariances is different. For a regression on <span class="math inline">\(\mathbf{Z}\)</span>,</p>
+<p>By Frisch, Waugh and Lovell a coefficient is also one covariance, in <span class="math inline">\(\ddot z_j\)</span>, the residual of <span class="math inline">\(z_j\)</span> on the other components,</p>
 <p><span class="math display">\[
-\frac{\delta_{j,\text{TSTS}}}{\delta_{j,\text{benchmark}}} =
-\frac{\sum_k w_{jk}\left[\operatorname{Cov}(\hat y, z_k) +
-\lambda_k \operatorname{Cov}(\varepsilon, z_k)\right]}
-{\sum_k w_{jk}\operatorname{Cov}(y, z_k)}.
+\frac{|\delta_{j,q} - \delta_j|}{|\delta_{j,b} - \delta_j|} = |1 - \ddot\lambda_j|.
 \]</span></p>
 <div class="callout callout-caution callout-titled callout-style-default">
 <div class="callout-body">
@@ -6574,10 +6582,23 @@ display:block!important;
 <p><strong>Caution</strong></p>
 </div>
 <div class="callout-content">
-<p>Every recovery fraction enters every coefficient, so even <span class="math inline">\(\lambda_j = 1\)</span> leaves the coefficient on <span class="math inline">\(z_j\)</span> carrying the errors of the others. Correcting one coefficient at a time cannot work.</p>
+<p><span class="math inline">\(\ddot\lambda_j\)</span> mixes every component’s recovery fraction with weights that can be negative, so it need not sit between them.</p>
 </div>
 </div>
 </div>
+<aside class="notes">
+<p>The target sample observes every component, so imputation leaves the denominator alone and only the numerator moves. Each coefficient therefore falls into the regimes of the previous slide by its own second recovery fraction, and Chile has one that over-recovers although the covariance with its own circumstance comes back almost exactly.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
 </section></section>
 <section>
 <section id="quantile-adjustment-in-practice" class="title-slide slide level1 center">
@@ -6677,21 +6698,68 @@ S_i(z_k) = \frac{R^2_{z_k,t}(\mathbf{X}) - R^2_{z_k,t}(\mathbf{X}_{-i})}
 </tr>
 </tbody>
 </table>
-<div class="callout callout-tip callout-titled callout-style-default">
+<aside class="notes">
+<p>Each quantity comes from the sample that observes it. The numerator in the target, where both the adjustment and the external variable are available, and the denominator from the first-stage residuals in the donor together with the residuals of <span class="math inline">\(z\)</span> on <span class="math inline">\(\mathbf{X}\)</span> in the target.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="what-the-threshold-settles-on-its-own" class="slide level2">
+<h2>What the threshold settles on its own</h2>
+<p>Before any judgement about <span class="math inline">\(\rho\)</span>, its feasible range already decides some cases.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Threshold</th>
+<th>What it settles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(0 &lt; |\rho^*| &lt; 1\)</span></td>
+<td>Exact recovery is possible</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(|\rho^*| = 1\)</span></td>
+<td>Exact recovery needs perfect residual correlation</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(1 &lt; |\rho^*| &lt; 2\)</span></td>
+<td>Exact recovery is out, bias reduction is not</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(|\rho^*| \geq 2\)</span></td>
+<td>No improvement on baseline imputation is possible</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Tip</strong></p>
+<p><strong>Note</strong></p>
 </div>
 <div class="callout-content">
-<p>This turns an unobservable into a question a researcher can actually argue about.</p>
+<p>All three applications sit in the first row, so the judgement about <span class="math inline">\(\rho\)</span> still has to be made.</p>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>Each quantity comes from the sample that observes it. The numerator in the target, where both the adjustment and the external variable are available, and the denominator from the first-stage residuals in the donor together with the residuals of <span class="math inline">\(z\)</span> on <span class="math inline">\(\mathbf{X}\)</span> in the target.</p>
+<p>Mexico is at 0.341 and Ecuador at 0.152. The Chilean thresholds run from 0.034 in magnitude for indigenous status to 0.141 for father’s education, so each one leaves exact recovery open.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -7025,7 +7093,7 @@ display:block!important;
 <li><strong>Covariance.</strong> Baseline recovers 58%, and the adjustment puts back <span class="math inline">\(\lambda = 0.612\)</span> of the remaining 42%, so <span class="math inline">\(0.582 + 0.612 \times 0.418 = 0.838\)</span></li>
 <li><strong>Correlation.</strong> Baseline is 42% short on the covariance and 44% long on the ratio of standard deviations</li>
 <li>The two nearly offset at 16% below the benchmark</li>
-<li>The adjustment removes both and also lands 16% below</li>
+<li>The adjustment restores the variance and reduces the covariance bias, and still lands 16% below</li>
 </ul>
 <div class="callout callout-caution callout-titled callout-style-default">
 <div class="callout-body">
@@ -7500,7 +7568,8 @@ display:block!important;
 </table>
 <ul>
 <li>The Gini is level-scale, so the retransformation matters here</li>
-<li>Baseline needs Duan’s smearing applied, stochastic performs it implicitly, the adjustment needs none</li>
+<li>The indices are computed in levels, and a constant smearing factor leaves a Gini unchanged, since <span class="math inline">\(G(cy) = G(y)\)</span></li>
+<li>Restoring the distribution of log income restores the distribution in levels as well</li>
 </ul>
 <div title="The relative share">
 <div class="callout callout-caution callout-titled callout-style-default">
@@ -7740,7 +7809,7 @@ display:block!important;
 <p>Statistical matching <span class="citation" data-cites="Rassler2002 DOrazio2006">(<a href="#/references" role="doc-biblioref" onclick>Rässler 2002</a>; <a href="#/references" role="doc-biblioref" onclick>D’Orazio, Di Zio, and Scanu 2006</a>)</span>, cell multiple imputation <span class="citation" data-cites="CortesOrihuela2025">(<a href="#/references" role="doc-biblioref" onclick>Cortes Orihuela et al. 2025</a>)</span></p>
 </div>
 <aside class="notes">
-<p>Matching exactly on the predictors restores the conditional distribution within each cell, including a spread that varies across cells, which stochastic augmentation misses. So the marginal distribution comes back and the covariance does not, which is the same split as stochastic augmentation reaches by a different route.</p>
+<p>Matching on the predictors restores the conditional distribution within each cell, including a spread that varies across cells, which stochastic augmentation misses. The marginal distribution comes back and the covariance does not.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -7755,7 +7824,7 @@ display:block!important;
 </section>
 <section id="s-constrained" class="slide level2">
 <h2>Three constrained predictions</h2>
-<p>Among imputations built from <span class="math inline">\(\mathbf{X}\)</span> alone, each method changes the prediction least under its own constraint.</p>
+<p>Among imputations that are functions of <span class="math inline">\(\mathbf{X}\)</span> alone, each constraint has one solution, the one that changes the prediction least.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -7779,7 +7848,8 @@ display:block!important;
 </tbody>
 </table>
 <ul>
-<li>The constraints nest, so each step costs accuracy for individual households</li>
+<li>Stochastic augmentation is not in this class, since its draws are not functions of <span class="math inline">\(\mathbf{X}\)</span></li>
+<li>That is why it can restore the variance and still leave the covariance alone</li>
 <li>The rescaling is the constrained Bayes estimator of small area estimation <span class="citation" data-cites="Louis1984 Ghosh1992">(<a href="#/references" role="doc-biblioref" onclick>Louis 1984</a>; <a href="#/references" role="doc-biblioref" onclick>Ghosh 1992</a>)</span></li>
 </ul>
 <div title="The closest prior art">
@@ -7798,7 +7868,7 @@ display:block!important;
 </div>
 </div>
 <aside class="notes">
-<p>Cauchy and Schwarz give the rescaling under the variance constraint, and the upper Frechet and Hoeffding bound gives the adjustment under the distributional one. Baseline imputation predicts each household most accurately and recovers least of the distribution, which is the point Louis makes for small area estimates.</p>
+<p>Cauchy and Schwarz give the rescaling, the upper Frechet and Hoeffding bound gives the adjustment. The constraints nest, so each row predicts individual households a little worse. Hot-deck imputation sits outside the class for the same reason as stochastic augmentation, which is why both return the covariance of baseline imputation.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -7880,35 +7950,120 @@ display:block!important;
 <section id="s-screen-scope" class="slide level2">
 <h2>Scope of the screening rule</h2>
 <ul>
-<li>Keeping the two gender-related predictors puts the respondent’s sex at <span class="math inline">\(\lambda = 2.62\)</span></li>
-<li>That is past the point where the adjustment stops helping</li>
+<li>Keeping the two gender-related predictors puts the respondent’s sex at <span class="math inline">\(\lambda = 2.93\)</span> across replicates</li>
+<li>Past <span class="math inline">\(\lambda = 2\)</span>, so the adjustment does worse than leaving the imputation alone</li>
 </ul>
 <table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Specification</th>
 <th style="text-align: center;"><span class="math inline">\(\lambda_{\text{Male}}\)</span></th>
-<th style="text-align: center;">Covariance vs benchmark</th>
+<th style="text-align: center;"><span class="math inline">\(\operatorname{Cov}(y,\text{Male})\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\delta_{\text{Male}}\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Unscreened</td>
-<td style="text-align: center;">2.62</td>
-<td style="text-align: center;">about 25% above</td>
+<td style="text-align: center;">2.93</td>
+<td style="text-align: center;">25% above</td>
+<td style="text-align: center;">28% above</td>
 </tr>
 <tr class="even">
 <td>Screened</td>
-<td style="text-align: center;">1.28</td>
+<td style="text-align: center;">1.34</td>
 <td style="text-align: center;">7.7% above</td>
-</tr>
-<tr class="odd">
-<td>Baseline, either</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">26.9% below</td>
+<td style="text-align: center;">8.9% above</td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li>Baseline imputation sits 17% below unscreened and 26.9% below screened, since the specification differs</li>
+</ul>
+<div title="What the screen cannot reach">
+<div class="callout callout-caution callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>What the screen cannot reach</strong></p>
+</div>
+<div class="callout-content">
+<p>No surviving predictor has a ratio against sex above 0.12, so what over-recovery remains comes from a residual dependence no specification check can detect.</p>
+</div>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>The screen needs no benchmark to run. Its effect is concentrated on the circumstance it flags, since the other recovery fractions barely move, and on the IOp aggregates the unscreened specification is slightly closer, so it trades a small loss there for a large gain on sex. It is one input to the specification rather than a decision rule, and whether the residual dependence exceeds half the threshold stays a matter of theory and prior evidence.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="estimands-and-method-choice" class="slide level2 scrollable">
+<h2>Estimands and method choice</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Estimand</th>
+<th>What the adjustment does</th>
+<th>Improves on baseline when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inequality indices, marginal statistics</td>
+<td>Restores the distribution</td>
+<td><span class="math inline">\(\hat y\)</span> has no mass points</td>
+</tr>
+<tr class="even">
+<td>Variance</td>
+<td>Restores it</td>
+<td>Always, as stochastic augmentation also does</td>
+</tr>
+<tr class="odd">
+<td>Covariance</td>
+<td>Adds <span class="math inline">\(\lambda \operatorname{Cov}(\varepsilon, z)\)</span></td>
+<td><span class="math inline">\(0 &lt; \lambda &lt; 2\)</span></td>
+</tr>
+<tr class="even">
+<td>Correlation, elasticity</td>
+<td>Restores the denominator, shifts the numerator</td>
+<td><span class="math inline">\(\lvert s(1-\lambda) \rvert &lt; \lvert (1-s)/r^{k} - 1 \rvert\)</span></td>
+</tr>
+<tr class="odd">
+<td>Coefficients</td>
+<td>Shifts each by <span class="math inline">\(\ddot\lambda_j\)</span> of its omitted part</td>
+<td><span class="math inline">\(0 &lt; \ddot\lambda_j &lt; 2\)</span></td>
+</tr>
+<tr class="even">
+<td>Rank-based measures</td>
+<td>Leaves them alone</td>
+<td>Unchanged under a strictly increasing adjustment</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(s\)</span> is the share of the covariance the first stage omits, <span class="math inline">\(r = \sqrt{R^2}\)</span>, and <span class="math inline">\(k\)</span> is 1 for a correlation and 2 for an elasticity.</p>
 <div class="callout callout-caution callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -7918,49 +8073,7 @@ display:block!important;
 <p><strong>Caution</strong></p>
 </div>
 <div class="callout-content">
-<p>The screen trades a small loss on the IOp aggregates for a large gain on the circumstance it flags. What it cannot settle is whether the residual dependence is strong enough, which stays a matter of theory and prior evidence.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="estimands-and-method-choice" class="slide level2">
-<h2>Estimands and method choice</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Estimand depends on</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>The variance of log income alone</td>
-<td>Stochastic augmentation suffices</td>
-</tr>
-<tr class="even">
-<td>A covariance with an external variable</td>
-<td>Quantile adjustment</td>
-</tr>
-<tr class="odd">
-<td>The shape or tails of the distribution</td>
-<td>Quantile adjustment</td>
-</tr>
-<tr class="even">
-<td>A ratio of the two</td>
-<td>Quantile adjustment, and check the shapes</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Note</strong></p>
-</div>
-<div class="callout-content">
-<p>Where the adjustment did not win in these applications, it lost by at most 0.6 percentage points.</p>
+<p>A recovery fraction between zero and two settles the covariance and not the two ratios. Where the two biases of baseline imputation nearly offset, the adjustment has little room to improve.</p>
 </div>
 </div>
 </div>
@@ -7973,31 +8086,28 @@ display:block!important;
 <section id="s-conclusions" class="slide level2">
 <h2>Conclusions</h2>
 <ul>
-<li><strong>The two distortions are one problem.</strong> Correcting the imputed values rather than the estimand handles both.</li>
-<li><strong>The adjustment cannot reach what the predictors miss.</strong> It substitutes covariance from the part of <span class="math inline">\(z\)</span> they explain.</li>
-<li><strong>Over-recovery is not failure.</strong> Anything in <span class="math inline">\(0 &lt; \lambda &lt; 2\)</span> beats leaving the imputation alone.</li>
+<li><strong>Restore the distribution.</strong> The adjustment recovers the marginal distribution of income by construction, under the maintained assumptions.</li>
+<li><strong>Compensate for the missing covariance.</strong> It cannot reach what the predictors miss, so it substitutes covariance from the part of <span class="math inline">\(z\)</span> they explain.</li>
+<li><strong>Know when that helps.</strong> Covariance bias falls for <span class="math inline">\(0 &lt; \lambda &lt; 2\)</span>, and what follows for a ratio estimand depends on both distortions.</li>
 <li><strong>Two diagnostics, both computable beforehand.</strong> A screen on the specification and a threshold to weigh against prior evidence.</li>
 </ul>
-<div title="Open question">
+<div title="The takeaway">
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Open question</strong></p>
+<p><strong>The takeaway</strong></p>
 </div>
 <div class="callout-content">
-<p>Inference. Standard errors would have to carry the first stage, the quantile gap and sampling in both samples.</p>
+<p>The best prediction for an individual need not be the best imputation for an economic estimand.</p>
 </div>
 </div>
 </div>
-</div>
-<div class="more">
-<p>Appendix: <a href="#/app-inference">Inference</a></p>
 </div>
 <aside class="notes">
-<p>The regime call needs uncertainty attached to it as well, since it currently compares a point estimate of the threshold with a judgement about the residual correlation.</p>
+<p>Inference remains open. Standard errors would have to carry the first stage, the quantile gap and sampling in both samples, and the regime call needs uncertainty attached to it, since it currently sets a point estimate of the threshold against a judgement about the residual correlation.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -8009,6 +8119,9 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+<div class="more">
+<p>Appendix: <a href="#/app-inference">Inference</a></p>
+</div>
 </section>
 <section id="thank-you" class="slide level2">
 <h2>Thank you</h2>
